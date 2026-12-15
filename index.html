@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>8KTube — 8K HDR YouTube Player</title>
+<meta name="theme-color" content="#07090f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="8KTube" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://www.youtube-nocookie.com" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">8K</span>
+      <div class="brand-text">
+        <h1>8KTube</h1>
+        <p>8K · HDR · Minimal-buffer YouTube player</p>
+      </div>
+    </div>
+
+    <form id="loadForm" class="load-bar" autocomplete="off">
+      <input id="urlInput" type="text" placeholder="Paste a YouTube link or video ID…  (e.g. dQw4w9WgXcQ)" spellcheck="false" />
+      <button type="submit" class="btn primary">Load</button>
+      <button type="button" id="addQueue" class="btn ghost" title="Add to queue">+ Queue</button>
+    </form>
+
+    <button id="aboutBtn" class="icon-btn" title="About / honest notes" aria-label="About">?</button>
+  </header>
+
+  <main class="layout">
+    <!-- Player column -->
+    <section class="stage">
+      <div class="player-card">
+        <div id="playerShell" class="player-shell">
+          <div id="player"></div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-inner">
+              <div class="big-logo">8K</div>
+              <p>Paste a YouTube link above and hit <b>Load</b></p>
+              <p class="hint">Tip: 8K & HDR only appear when the source video supports them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live quality / HDR badges -->
+        <div id="badges" class="badges">
+          <span id="badge8k" class="badge k8" hidden>8K</span>
+          <span id="badgeHdr" class="badge hdr" hidden>HDR</span>
+          <span id="badgeRes" class="badge res">—</span>
+          <span id="badgeBuffer" class="badge buffer" title="Buffered ahead of playhead">BUF 0s</span>
+        </div>
+
+        <!-- Seek bar -->
+        <div class="seek-wrap">
+          <span id="curTime" class="time">0:00</span>
+          <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1" />
+          <span id="durTime" class="time">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button id="prevBtn" class="ctrl" title="Previous (←←)">⏮</button>
+          <button id="playBtn" class="ctrl play" title="Play / Pause (Space)">▶</button>
+          <button id="nextBtn" class="ctrl" title="Next (→→)">⏭</button>
+
+          <div class="vol">
+            <button id="muteBtn" class="ctrl sm" title="Mute (M)">🔊</button>
+            <input id="volume" class="vol-range" type="range" min="0" max="100" value="100" />
+          </div>
+
+          <div class="spacer"></div>
+
+          <select id="quality" class="select" title="Playback quality">
+            <option value="auto">Auto</option>
+            <option value="best">Best (8K if available)</option>
+            <option value="highres">4320p (8K)</option>
+            <option value="hd2880">2880p (5K)</option>
+            <option value="hd2160">2160p (4K)</option>
+            <option value="hd1440">1440p</option>
+            <option value="hd1080">1080p</option>
+            <option value="hd720">720p</option>
+          </select>
+
+          <button id="loopBtn" class="ctrl sm" title="Loop current">🔁</button>
+          <button id="autoNext" class="ctrl sm on" title="Autoplay next in queue">⏭️↻</button>
+          <button id="fsBtn" class="ctrl sm" title="Fullscreen (F)">⛶</button>
+        </div>
+      </div>
+
+      <!-- Live stats -->
+      <div class="stats">
+        <div class="stat"><label>State</label><span id="stState">Idle</span></div>
+        <div class="stat"><label>Quality</label><span id="stQual">—</span></div>
+        <div class="stat"><label>Buffered</label><span id="stBuf">0%</span></div>
+        <div class="stat"><label>Loaded</label><span id="stLoaded">0.0×</span></div>
+        <div class="stat"><label>Queue</label><span id="stQueue">0</span></div>
+      </div>
+    </section>
+
+    <!-- Queue column -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Queue</h2>
+        <button id="clearQueue" class="btn ghost sm">Clear</button>
+      </div>
+      <ul id="queueList" class="queue"></ul>
+      <p id="queueEmpty" class="queue-empty">Your queue is empty. Paste a link and hit <b>+ Queue</b>.</p>
+    </aside>
+  </main>
+
+  <!-- About modal -->
+  <div id="aboutModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeAbout" class="icon-btn modal-close">×</button>
+      <h2>About 8KTube — the honest version</h2>
+      <p>This is a clean, focused YouTube player built on YouTube's <b>official embed</b> (privacy-enhanced <code>nocookie</code> domain). Here's exactly what each promise in the name means:</p>
+      <ul>
+        <li><b>8K &amp; HDR</b> — the player requests the highest quality YouTube allows and shows an <span class="badge k8">8K</span>/<span class="badge hdr">HDR</span> badge when the <i>source video</i> actually supports it. It cannot upscale a 1080p upload to 8K.</li>
+        <li><b>Minimal buffering</b> — it preloads aggressively and requests the top bitrate, and shows live buffer health. True <i>zero</i> buffering can't be guaranteed by any client; it depends on your connection and YouTube's CDN.</li>
+        <li><b>“No ads”</b> — being straight with you: YouTube's official embeds still serve ads, and blocking them client-side violates YouTube's Terms of Service and breaks constantly. This player does <i>not</i> fake ad-blocking. For a genuine ad-free experience use <b>YouTube Premium</b> or watch in this clean, distraction-free wrapper. We reduce tracking by using the <code>nocookie</code> domain.</li>
+      </ul>
+      <p class="fine">Not affiliated with YouTube or Google. Uses the YouTube IFrame Player API.</p>
+      <button id="gotIt" class="btn primary">Got it</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

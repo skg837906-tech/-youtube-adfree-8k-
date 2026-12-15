@@ -1,0 +1,20 @@
+{
+  "packageId": "com.yt8k.twa",
+  "host": "REPLACE_WITH_YOUR_HOST.e2b.app",
+  "name": "8KTube",
+  "launcherName": "8KTube",
+  "display": "standalone",
+  "themeColor": "#07090f",
+  "navigationColor": "#07090f",
+  "backgroundColor": "#07090f",
+  "startUrl": "/",
+  "iconUrl": "https://REPLACE_WITH_YOUR_HOST.e2b.app/icon-512.png",
+  "maskableIconUrl": "https://REPLACE_WITH_YOUR_HOST.e2b.app/icon-maskable-512.png",
+  "webManifestUrl": "https://REPLACE_WITH_YOUR_HOST.e2b.app/manifest.json",
+  "fallbackType": "customtabs",
+  "orientation": "default",
+  "shortcuts": [],
+  "appVersionName": "1.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 24
+}
