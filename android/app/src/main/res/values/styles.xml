@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.YT8K" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#07090f</item>
+        <item name="android:navigationBarColor">#07090f</item>
+    </style>
+    <style name="Theme.YT8K.NoActionBar" parent="Theme.YT8K" />
+</resources>

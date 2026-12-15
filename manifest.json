@@ -1,0 +1,17 @@
+{
+  "name": "8KTube — 8K HDR YouTube Player",
+  "short_name": "8KTube",
+  "description": "Clean 8K / HDR YouTube player with minimal buffering and a distraction-free wrapper.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
